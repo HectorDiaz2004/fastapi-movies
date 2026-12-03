@@ -14,6 +14,17 @@ app = FastAPI(
     version='0.0.1'
 )
 
+# Configuración de CORS para permitir peticiones desde el frontend
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Permite conexiones desde cualquier origen/puerto
+    allow_credentials=True,
+    allow_methods=["*"],  # Permite GET, POST, PUT, DELETE, OPTIONS
+    allow_headers=["*"],  # Permite enviar el encabezado Authorization con el JWT
+)
+
+# ... (El resto de tu código de main.py queda exactamente igual)
+
 Base.metadata.create_all(bind=engine)
 
 class BearerJWT(HTTPBearer):
