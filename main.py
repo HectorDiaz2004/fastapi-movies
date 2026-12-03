@@ -7,6 +7,7 @@ from typing import Optional
 from user_jwt import createToken, validateToken
 from bd.database import Session, engine, Base
 from models.movie import Movie as ModelMovie
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(
     title='Aprendiendo FastAPi',
